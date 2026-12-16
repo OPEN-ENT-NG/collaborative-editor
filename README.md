@@ -16,27 +16,29 @@
 ## Construction
 
 <pre>
-		gradle copyMod
+		./build.sh clean install
 </pre>
+
+Le build (Maven + front) tourne dans Docker. Autres commandes de `build.sh` : `init`, `buildNode`, `test`, `publish`.
 
 ## Déployer dans ent-core
 
 
 ## Configuration
 
-Dans le fichier `/collaborativeeditor/deployment/collaborativeeditor/conf.json.template` :
+Dans le fichier `deployment/collaborativeeditor/conf.json.template` :
 
 
 Déclarer l'application dans la liste :
 <pre>
 {
-  "name": "net.atos~collaborative-editor~0.1-SNAPSHOT",
+  "name": "net.atos~collaborative-editor~${collaborativeEditorVersion}",
   "config": {
     "main" : "net.atos.entng.collaborativeeditor.CollaborativeEditor",
     "port" : 8668,
     "app-name" : "Collaborative Editor",
     "app-address" : "/collaborativeeditor",
-    "app-icon" : "collaborativeeditor-large",
+    "app-icon" : "pad-large",
     "host": "${host}",
     "ssl" : $ssl,
     "userbook-host": "${host}",
@@ -47,9 +49,6 @@ Déclarer l'application dans la liste :
     "etherpad-url": "http://host.domaine.fr",
     "etherpad-api-key" : "clef",
     "trust-all-certificate" : true,
-    "unusedPadCron" : "0 0 23 * * ?",
-    "numberDaysWithoutActivity" : 90,
-    "recurringNotificationDays" : 15,
     "entcore.port" : 8009  
   }
 }
@@ -59,13 +58,13 @@ Possibilité de gérer des domaines multiples :
 Déclarer l'application dans la liste :
 <pre>
 {
-  "name": "net.atos~collaborative-editor~0.1-SNAPSHOT",
+  "name": "net.atos~collaborative-editor~${collaborativeEditorVersion}",
   "config": {
     "main" : "net.atos.entng.collaborativeeditor.CollaborativeEditor",
     "port" : 8668,
     "app-name" : "Collaborative Editor",
     "app-address" : "/collaborativeeditor",
-    "app-icon" : "collaborativeeditor-large",
+    "app-icon" : "pad-large",
     "host": "${host}",
     "ssl" : $ssl,
     "userbook-host": "${host}",
@@ -75,9 +74,6 @@ Déclarer l'application dans la liste :
     "domains": [{"etherpad-domain": "domaine1.fr", "etherpad-url": "http://host.domaine1.fr"}, {"etherpad-domain": "domaine2.fr", "etherpad-url": "http://host.domaine2.fr/pad"}],
     "etherpad-api-key" : "clef",
     "trust-all-certificate" : true,
-    "unusedPadCron" : "0 0 23 * * ?",
-    "numberDaysWithoutActivity" : 90,
-    "recurringNotificationDays" : 15,
     "entcore.port" : 8009
   }
 }
@@ -91,7 +87,9 @@ Configurer le domaine, l'url du service Etherpad et la clef pour pouvoir communi
 
  - "etherpad-api-key" : *clef* est à remplacer par la clef de l'hébergeur du service Pad
 
-Associer une route d'entée à la configuration du module proxy intégré (`"name": "net.atos~collaborative-editor~0.1-SNAPSHOT"`) :
+ - "etherpad-path" (facultatif, défaut `/pad/p`) : chemin des pads sur le service Etherpad
+
+Associer une route d'entrée au proxy de la plate-forme :
 <pre>
 	{
 		"location": "/collaborativeeditor",
